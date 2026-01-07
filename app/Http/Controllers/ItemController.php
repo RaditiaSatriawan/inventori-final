@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\ActivityLog;
+use App\Models\StockTransaction;
 
 class ItemController extends Controller
 {
@@ -79,10 +81,27 @@ class ItemController extends Controller
 
         $item = Item::create($data);
 
+        // SET STOK AWAL DARI quantity
+        if ($item->quantity > 0) {
+            StockTransaction::create([
+                'item_id' => $item->id,
+                'type' => 'in',
+                'quantity' => $item->quantity,
+                'description' => 'Stok awal',
+                'user_id' => auth()->id(),
+            ]);
+        }
+
         // Simpan relasi supplier
         if ($request->filled('suppliers')) {
             $item->suppliers()->sync($request->suppliers);
         }
+
+        ActivityLog::create([
+            'user_id' => auth()->id(),
+            'action' => 'CREATE ITEM',
+            'description' => 'Menambahkan item: '.$item->name,
+        ]);
 
         return redirect()->route('items.index')->with('success', 'Barang berhasil ditambahkan.');
     }
@@ -126,6 +145,12 @@ class ItemController extends Controller
         // update pivot supplier
         $item->suppliers()->sync($request->suppliers ?? []);
 
+        ActivityLog::create([
+            'user_id' => auth()->id(),
+            'action' => 'UPDATE ITEM',
+            'description' => 'Mengubah item: '.$item->name,
+        ]);
+
         return redirect()->route('items.index')->with('success', 'Barang berhasil diperbarui.');
     }
 
@@ -138,7 +163,11 @@ class ItemController extends Controller
         }
 
         $item->delete();
-
+        ActivityLog::create([
+            'user_id' => auth()->id(),
+            'action' => 'DELETE ITEM',
+            'description' => 'Menghapus item: '.$item->name,
+        ]);
         return redirect()->route('items.index')->with('success','Item berhasil dihapus.');
     }
 

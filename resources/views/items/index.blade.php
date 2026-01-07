@@ -79,7 +79,7 @@
                     <td class="p-3">{{ $item->code }}</td>
                     <td class="p-3">{{ $item->name }}</td>
                     <td class="p-3">{{ $item->category }}</td>
-                    <td class="p-3">{{ $item->quantity }}</td>
+                    <td class="p-3">{{ $item->stock }}</td>
                     <td class="p-3">Rp {{ number_format($item->price, 0, ',', '.') }}</td>
                     <td class="p-3 flex gap-2">
                         <a href="{{ route('items.show', $item) }}" class="text-blue-600 hover:underline">Lihat</a>

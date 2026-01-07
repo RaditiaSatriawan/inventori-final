@@ -14,6 +14,9 @@
         <aside class="w-64 bg-white border-r border-gray-200 p-6 hidden md:block">
             <h2 class="text-xl font-bold mb-8 text-blue-600">{{ config('app.name', 'Inventori') }}</h2>
             <nav class="space-y-3">
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 font-medium {{ request()->routeIs('dashboard') ? 'text-blue-600' : '' }}">
+                    <span>Dashboard</span>
+                </a>
                 <a href="{{ route('items.index') }}" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 font-medium {{ request()->routeIs('items.*') ? 'text-blue-600' : '' }}">
                     📦 <span>Data Barang</span>
                 </a>
@@ -22,6 +25,10 @@
                 </a>
                 <a href="{{ route('profile.edit') }}" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 font-medium">
                     ⚙️ <span>Profil</span>
+                </a>
+                <a href="{{ route('activity-logs.index') }}"
+                class="flex items-center gap-2 text-gray-700 hover:text-blue-600">
+                    🧾 <span>Activity Logs</span>
                 </a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

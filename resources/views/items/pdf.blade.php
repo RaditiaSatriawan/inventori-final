@@ -27,7 +27,7 @@
                 <td>{{ $item->code }}</td>
                 <td>{{ $item->name }}</td>
                 <td>{{ $item->category }}</td>
-                <td>{{ $item->quantity }}</td>
+                <td>{{ $item->stock }}</td>
                 <td>Rp {{ number_format($item->price, 0, ',', '.') }}</td>
             </tr>
             @endforeach

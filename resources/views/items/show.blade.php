@@ -17,7 +17,7 @@
             <h2 class="text-2xl font-semibold mb-2 text-gray-800">{{ $item->name }}</h2>
             <p class="text-sm text-gray-500 mb-4">Kode: {{ $item->code }}</p>
             <p class="mb-3"><span class="font-semibold">Kategori:</span> {{ $item->category ?? '-' }}</p>
-            <p class="mb-3"><span class="font-semibold">Jumlah:</span> {{ $item->quantity }}</p>
+            <p><span class="font-semibold">Jumlah:</span> {{ $item->stock }}</p>
             <p class="mb-3"><span class="font-semibold">Harga:</span> Rp {{ number_format($item->price, 0, ',', '.') }}</p>
             <p class="text-gray-700 mt-4">{{ $item->description ?? 'Tidak ada deskripsi.' }}</p>
         </div>
@@ -34,6 +34,32 @@
             @endif
         </div>
     </div>
+
+    @if(auth()->user()->isAdmin())
+    <hr class="my-6">
+
+    <h3 class="font-semibold text-gray-700 mb-3">Transaksi Stok</h3>
+
+    <form method="POST" action="{{ route('transactions.store') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        @csrf
+        <input type="hidden" name="item_id" value="{{ $item->id }}">
+
+        <select name="type" class="border-gray-300 rounded-lg">
+            <option value="in">Barang Masuk</option>
+            <option value="out">Barang Keluar</option>
+        </select>
+
+        <input type="number" name="quantity" min="1" placeholder="Jumlah"
+            class="border-gray-300 rounded-lg">
+
+        <input type="text" name="description" placeholder="Keterangan"
+            class="border-gray-300 rounded-lg">
+
+        <button class="bg-blue-600 text-white rounded-lg px-4 py-2">
+            Simpan
+        </button>
+    </form>
+    @endif
 
     <div class="mt-8 flex justify-end gap-3">
         <a href="{{ route('items.index') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg">

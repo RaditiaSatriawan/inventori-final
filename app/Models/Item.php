@@ -30,4 +30,22 @@ class Item extends Model
     {
         return $this->belongsToMany(Supplier::class);
     }
+
+    public function transactions()
+    {
+        return $this->hasMany(StockTransaction::class);
+    }
+
+    public function getStockAttribute()
+    {
+        $in = $this->transactions()->where('type', 'in')->sum('quantity');
+        $out = $this->transactions()->where('type', 'out')->sum('quantity');
+        return $in - $out;
+    }
+
+    public function getAssetValueAttribute()
+    {
+        return $this->stock * $this->price;
+    }
+
 }

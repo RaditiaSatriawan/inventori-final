@@ -4,10 +4,13 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\StockTransactionController;
+use App\Http\Controllers\ActivityLogController;
 
 Route::get('/', function () {
     if (auth()->check()) {
-        return redirect()->route('items.index');
+        return redirect()->route('dashboard');
     }
     return view('welcome');
 })->name('home');
@@ -30,8 +33,17 @@ Route::middleware(['auth','is_admin'])->group(function(){
     Route::resource('users', UserController::class)->except(['show']);
 });
 
-Route::get('/dashboard', function () {
-    return redirect()->route('items.index');
-})->middleware(['auth'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth'])
+    ->name('dashboard');
+
 
 Route::get('/items/export/pdf', [ItemController::class, 'exportPdf'])->name('items.export.pdf');
+
+Route::post('/transactions', [StockTransactionController::class, 'store'])
+    ->middleware('auth')
+    ->name('transactions.store');
+
+Route::get('/activity-logs', [ActivityLogController::class, 'index'])
+    ->middleware(['auth','is_admin'])
+    ->name('activity-logs.index');
